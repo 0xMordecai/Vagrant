@@ -14,6 +14,8 @@ Vagrant.configure("2") do |config|
   # boxes at https://vagrantcloud.com/search.
   config.vm.box = "ubuntu/bionic64"
   config.vm.box_version = "20230607.0.5"
+  # Allowing Vagrant's box to exucute provision script to download Ansible and it's pre-requists
+  config.vm.provision "shell", path: "scripts/ansible.sh"
 
   # Disable automatic box update checking. If you disable this, then
   # boxes will only be checked for updates when the user runs
